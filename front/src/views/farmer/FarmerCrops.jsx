@@ -63,7 +63,7 @@ const FarmerCrops = () => {
                 estimated_price_per_unit: crop.estimated_price_per_unit,
                 status: crop.status
             });
-            setPreviewUrl(crop.image_url ? `http://localhost:4000/uploads/${crop.image_url}` : '');
+            setPreviewUrl(crop.image_url ? `https://smart-agrics.onrender.com/${crop.image_url}` : '');
         } else {
             setEditingCrop(null);
             setFormData({
@@ -161,7 +161,7 @@ const FarmerCrops = () => {
                         <div>
                             <div className="h-44 bg-gray-100 relative">
                                 <img
-                                    src={`http://localhost:4000/uploads/${crop.image_url}`}
+                                    src={`https://smart-agrics.onrender.com/${crop.image_url}`}
                                     alt={crop.crop_type}
                                     className="w-full h-full object-cover"
                                     onError={(e) => {
