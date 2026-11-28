@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, Tractor, MapPin, AlignLeft, ShieldCheck } from 'lucide-react';
+import { X, Tractor, MapPin, AlignLeft, ShieldCheck, Phone } from 'lucide-react';
 import api from '../../api';
 
 const FarmerProfileModal = ({ userId, token, onClose }) => {
@@ -24,6 +24,8 @@ const FarmerProfileModal = ({ userId, token, onClose }) => {
     }, [userId, token]);
 
     if (!userId) return null;
+    console.log(profile);
+    
 
     return (
         <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
@@ -37,7 +39,7 @@ const FarmerProfileModal = ({ userId, token, onClose }) => {
                     <div className="flex items-center gap-4 mt-2">
                         <div className="w-16 h-16 rounded-full bg-white/10 border-2 border-white/20 overflow-hidden flex items-center justify-center shrink-0">
                             {profile?.profile_pic ? (
-                                <img src={`https://smart-agrics.onrender.com${profile.profile_pic}`} alt="Farm" className="w-full h-full object-cover" />
+                                <img src={`http://localhost:4000${profile.profile_pic}`} alt="Farm" className="w-full h-full object-cover" />
                             ) : (
                                 <Tractor size={24} className="text-white/80" />
                             )}
@@ -59,14 +61,20 @@ const FarmerProfileModal = ({ userId, token, onClose }) => {
                         <>
                             <div>
                                 <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wide flex items-center gap-1">
-                                    <MapPin size={12} className="text-slate-500" /> Logistical Distribution Hub
+                                    <Phone size={12} className="text-slate-500" /> Phone Number
+                                </h4>
+                                <p className="mt-1 text-sm font-semibold text-slate-700 capitalize">{profile?.contact_phone}</p>
+                            </div>
+                            <div>
+                                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wide flex items-center gap-1">
+                                    <MapPin size={12} className="text-slate-500" /> Farm Location
                                 </h4>
                                 <p className="mt-1 text-sm font-semibold text-slate-700 capitalize">{profile?.shipping_hub || 'Central Logistics Depot'}</p>
                             </div>
 
                             <div>
                                 <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wide flex items-center gap-1">
-                                    <AlignLeft size={12} className="text-slate-500" /> Operational Bio & Standards
+                                    <AlignLeft size={12} className="text-slate-500" /> Description
                                 </h4>
                                 <p className="mt-1 text-xs text-slate-500 leading-relaxed font-sans bg-slate-50 p-3 rounded-xl border border-slate-100 whitespace-pre-line">
                                     {profile?.bio || "This agricultural enterprise hasn't added a custom operational profile bio statement yet."}

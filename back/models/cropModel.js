@@ -2,16 +2,15 @@ import db from '../config/db.js';
 
 class Crop {
     // 1. Create a new crop batch linked to a specific field plot
-    static async create({ field_id, crop_type, status, planted_at }) {
-        const [result] = await db.execute(
-            'INSERT INTO crops (field_id, crop_type, status, planted_at) VALUES (?, ?, ?, ?)',
+    static async create({ field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status}, image_url) {
+        const sql = `
+            INSERT INTO crops (field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status, image_url)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `;
+        const [result] = await db.execute(sql,
             [
-                field_id ?? null,
-                crop_type ?? null,
-                status ?? 'planted',
-                planted_at ?? null
-            ]
-        );
+                field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status, image_url
+        ]);
         return result.insertId;
     }
 
@@ -41,14 +40,14 @@ class Crop {
     // Add this inside your Crop class in models/cropModel.js
     static async findMarketplaceCrops() {
         const [rows] = await db.execute(
-            `SELECT crops.id, crops.crop_type, crops.status, crops.planted_at,
+            `SELECT crops.id, crops.crop_type, crops.status, crops.created_at, crops.image_url,
                     fields.name AS field_name, fields.location, fields.farmer_id AS farmer_id,
                     users.name AS farmer_name
              FROM crops
              JOIN fields ON crops.field_id = fields.id
              JOIN users ON fields.farmer_id = users.id
              WHERE crops.status IN ('growing', 'harvested')
-             ORDER BY crops.planted_at DESC`
+             ORDER BY crops.created_at DESC`
         );
         return rows;
     }

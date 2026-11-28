@@ -33,7 +33,7 @@ class FarmerProfile {
 
     static async bfp(userId){
         const [rows] = await db.execute(
-            `SELECT farm_name, shipping_hub, bio, profile_pic
+            `SELECT farm_name, shipping_hub, bio, profile_pic, contact_phone
              FROM farmer_profiles
              WHERE user_id = ?`,
             [userId]

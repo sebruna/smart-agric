@@ -32,8 +32,6 @@ const BuyerDashboard = () => {
             setLoading(false);
         }
     };
-    console.log(listings);
-    
 
     useEffect(() => { fetchMarketplace(); }, []);
 
@@ -97,29 +95,34 @@ const BuyerDashboard = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filteredListings.map((crop) => (
                         <div key={crop.id} className="bg-white border rounded-xl shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-all">
-                            <div className="p-5">
-                                <div className="flex items-center justify-between">
-                                    <span className={`text-xs font-bold uppercase px-2.5 py-0.5 rounded-full border ${
-                                        crop.status === 'harvested' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'
-                                    }`}>
-                                        {crop.status}
-                                    </span>
-                                    <span className="text-xs font-mono text-slate-400">ID: #{crop.id}</span>
-                                </div>
-                               
-                                <h3 className="text-lg font-bold text-slate-900 mt-3 flex items-center gap-2">
+                            
+
+                            <div className="h-48 bg-gray-100 relative">
+                                <img
+                                    src={`http://localhost:4000/uploads/${crop.image_url}`}
+                                    alt={crop.crop_name}
+                                    className="w-full h-full object-cover"
+                                />
+                                <span className={`absolute top-3 right-3 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold shadow ${
+                                    crop.status === 'harvested' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'
+                                }`}>
+                                    {crop.status}
+                                </span>
+                            </div>
+                            <div className="px-2">   
+                                <h3 className="text-lg font-bold text-amber-700 mt-3 flex items-center gap-2">
                                     <Tag className="text-sky-600" size={18} />
                                     {crop.crop_type}
                                 </h3>
 
-                                <div className="mt-4 space-y-2 text-xs text-slate-600 border-t pt-3">
+                                <div className="mt-2 space-y-2 text-xs text-slate-600 border-t pt-2">
                                     <p className="flex items-center gap-2"><User size={14} className="text-slate-400" /> Producer: <span onClick={() => setActiveFarmerId(crop.farmer_id)} className="text-emerald-600 font-semibold hover:underline text-sm">{crop.farmer_name}</span></p>
                                     <p className="flex items-center gap-2"><MapPin size={14} className="text-slate-400" /> Hub origin: <span>{crop.location} ({crop.field_name})</span></p>
                                 </div>
                             </div>
 
                             <div className="bg-slate-50 border-t p-4 flex items-center justify-between">
-                                <span className="text-xs text-slate-400 font-medium">Planted: {new Date(crop.planted_at).toLocaleDateString()}</span>
+                                <span className="text-xs text-slate-400 font-medium">Planted: {new Date(crop.created_at).toLocaleDateString()}</span>
                                 <button
                                     onClick={() => handleOrderIntent(crop)} // Pass the whole crop object context
                                     className="inline-flex items-center gap-1.5 bg-sky-600 text-white font-semibold text-xs px-3 py-2 rounded-lg hover:bg-sky-500 transition-colors shadow-sm"

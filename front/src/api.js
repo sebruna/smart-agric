@@ -1,8 +1,9 @@
 import axios from "axios";
 
+const url = 'http://localhost:4000/api' || 'https://smart-agrics.onrender.com/api'
 //create a configured axios instance
 const api = axios.create({
-    baseURL: 'https://smart-agrics.onrender.com/api', 
+    baseURL: url, 
     //points directly to Node.js server 'https://smart-agrics.onrender.com' http://localhost:4000/api
 });
 // Interceptor: Automaticall inject the bearer token before any request leaves the app

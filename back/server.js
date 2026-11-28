@@ -18,7 +18,10 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(express.json()); // Essential payload parsing filtering block
-app.use(cors({origin:"https://smart-agric.vercel.app"}));
+app.use(cors());
+
+// Serve static directory for viewing uploaded images
+app.use('/uploads', express.static('uploads'));
 
 // Core Route Mount Points
 app.use('/api/field', fieldRouter);
@@ -38,6 +41,6 @@ app.get('/', (req, res) => {
 });
 initDataBase();
 // Run Execution Layout
-app.listen(PORT, 0,0,0,0, () => {
-  console.log(`✔ Server running directly on port ${PORT}`);
+app.listen(PORT, () => {
+  console.log(`✔ Server running directly on port http://localhost:${PORT}`);
 });

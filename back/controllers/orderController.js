@@ -33,6 +33,8 @@ export const getMyOrders = async (req, res) => {
         res.status(200).json(orderRegistry);
     } catch (error) {
         res.status(500).json({ message: 'Error listing contract parameters.', error: error.message });
+        console.log(error.message);
+        
     }
 };
 
@@ -41,7 +43,7 @@ export const respondToOffer = async (req, res) => {
     const { orderId } = req.params;
     const { status } = req.body; // Expects 'accepted' or 'rejected'
 
-    if (!['accepted', 'rejected'].includes(status)) {
+    if (!['accepted', 'rejected', 'cancelled'].includes(status)) {
         return res.status(400).json({ message: 'Invalid target evaluation state.' });
     }
 
@@ -53,5 +55,42 @@ export const respondToOffer = async (req, res) => {
         res.status(200).json({ message: `Contract successfully updated to state: ${status}.` });
     } catch (error) {
         res.status(500).json({ message: 'Error deciding contract state transaction.', error: error.message });
+    }
+};
+
+export const updatePayment = async (req, res) => {
+    try {
+        const { orderId } = req.params;
+        const { payment_status } = req.body; // 'paid' or 'unpaid'
+
+        if (!['paid', 'unpaid'].includes(payment_status)) {
+            return res.status(400).json({ message: 'Invalid payment status value' });
+        }
+        console.log({orderId,payment_status});
+
+        const result = await Order.updatePaymentStatus(orderId, payment_status);
+        if (result.affectedRows === 0) {
+            return res.status(400).json({ message: 'Cannot update payment. Deal must be accepted by farmer first.' });
+        }
+
+        res.json({ message: `Payment status updated to ${payment_status}` });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+export const getReceipt = async (req, res) => {
+    try {
+      const { orderId, buyerId } = req.params;
+      const receipt = await Order.getReceiptData(orderId, buyerId);
+    
+      if (!receipt) {
+            return res.status(404).json({ message: 'Receipt unavailable. Ensure the deal is accepted and valid.' });
+      }
+  
+      res.json(receipt);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+        console.log(error.message);
     }
 };

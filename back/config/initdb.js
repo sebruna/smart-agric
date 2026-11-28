@@ -1,7 +1,14 @@
-import db from "./db.js";
+import mysql from 'mysql2/promise';
 import 'dotenv/config.js';
 
+const db = mysql.createPool({
+  host: process.env.DB_HOST || '127.0.0.1',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+});
+
 const queries = [
+    `CREATE DATABASE IF NOT EXISTS ${process.env.DB_NAME}`,
     `USE ${process.env.DB_NAME};`, //well
 
     `-- 1. USERS TABLE (Handles Admin, Farmers, and Buyers)
@@ -33,9 +40,14 @@ const queries = [
         id INT AUTO_INCREMENT PRIMARY KEY,
         field_id INT NOT NULL,
         crop_type VARCHAR(100) NOT NULL, -- e.g., Maize, Tomatoes, Wheat
-        status ENUM('planted', 'growing', 'harvested') DEFAULT 'planted',
-        planted_at DATE NOT NULL,
-        harvested_at DATE NULL,
+        description TEXT,
+        quantity_available DECIMAL(10,2) NOT NULL,
+        unit VARCHAR(20) NOT NULL, -- e.g., kg, bags, tons
+        estimated_price_per_unit DECIMAL(10,2) NOT NULL,
+        status ENUM('Planted', 'Growing', 'Ready for Harvest', 'Harvested', 'Sold Out') NOT NULL DEFAULT 'Growing',
+        image_url VARCHAR(255),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         FOREIGN KEY (field_id) REFERENCES fields(id) ON DELETE CASCADE
     );`,
 
@@ -45,7 +57,8 @@ const queries = [
         buyer_id INT NOT NULL,
         offer_price DECIMAL(10, 2) NOT NULL,
         quantity_kg DECIMAL(10, 2) NOT NULL,
-        status ENUM('pending', 'accepted', 'rejected') DEFAULT 'pending',
+        status ENUM('pending', 'accepted', 'rejected', 'cancelled') DEFAULT 'pending',
+        payment_status ENUM('unpaid', 'paid') DEFAULT 'unpaid',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (crop_id) REFERENCES crops(id) ON DELETE CASCADE,
         FOREIGN KEY (buyer_id) REFERENCES users(id) ON DELETE CASCADE

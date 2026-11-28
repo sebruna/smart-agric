@@ -2,23 +2,26 @@ import Crop from '../models/cropModel.js';
 
 // Create a new crop batch
 export const logCropBatch = async (req, res) => {
-    const { field_id, crop_type, status, planted_at } = req.body;
+    const { field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status } = req.body;
+    const image_url = req.file ? req.file.filename : null;
 
     // Strict Request Validation Guard
-    if (!field_id || !crop_type || !planted_at) {
+    if (!field_id || !crop_type || !estimated_price_per_unit || !quantity_available || !unit || !status) {
         return res.status(400).json({
             message: 'Validation error: "field_id", "crop_type", and "planted_at" are required parameters.'
         });
     }
 
     try {
-        const cropId = await Crop.create({ field_id, crop_type, status, planted_at });
+        const cropId = await Crop.create({ field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status }, image_url);
         res.status(201).json({
             message: 'Crop batch successfully initialized and tracked.',
             cropId
         });
     } catch (error) {
         res.status(500).json({ message: 'Internal server error logging crop batch.', error: error.message });
+        console.log(error.message);
+        
     }
 };
 
@@ -46,5 +49,6 @@ export const getMarketplaceCrops = async (req, res) => {
         res.status(200).json(crops);
     } catch (error) {
         res.status(500).json({ message: 'Error retrieving marketplace listings.', error: error.message });
+        console.log(error.message);
     }
 };
