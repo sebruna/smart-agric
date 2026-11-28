@@ -6,7 +6,7 @@ export const logCropBatch = async (req, res) => {
     const image_url = req.file ? req.file.filename : null;
 
     // Strict Request Validation Guard
-    if (!field_id || !crop_type || !estimated_price_per_unit || !quantity_available || !unit || !status) {
+    if (!field_id || !crop_type || !unit || !status) {
         return res.status(400).json({
             message: 'Validation error: "field_id", "crop_type", and "planted_at" are required parameters.'
         });
