@@ -5,13 +5,6 @@ export const logCropBatch = async (req, res) => {
     const { field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status } = req.body;
     const image_url = req.file ? req.file.filename : null;
 
-    // Strict Request Validation Guard
-    if (!field_id || !crop_type || !unit || !status) {
-        return res.status(400).json({
-            message: 'Validation error: "field_id", "crop_type", and "planted_at" are required parameters.'
-        });
-    }
-
     try {
         const cropId = await Crop.create({ field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status }, image_url);
         res.status(201).json({
