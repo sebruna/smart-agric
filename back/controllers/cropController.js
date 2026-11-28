@@ -5,6 +5,8 @@ export const logCropBatch = async (req, res) => {
     const { field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status } = req.body;
     const image_url = req.file ? req.file.filename : null;
 
+    
+
     try {
         const cropId = await Crop.create({ field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status }, image_url);
         res.status(201).json({
@@ -12,7 +14,7 @@ export const logCropBatch = async (req, res) => {
             cropId
         });
     } catch (error) {
-        res.status(500).json({ message: 'Internal server error logging crop batch.', error: error.message });
+        res.status(500).json({ message: error.message });
         console.log(error.message);
         
     }
