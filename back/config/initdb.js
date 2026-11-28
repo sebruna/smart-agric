@@ -8,7 +8,6 @@ const db = mysql.createPool({
 });
 
 const queries = [
-    `DROP IF EXISTS DATABASE ${process.env.DB_NAME};`,
     `CREATE DATABASE IF NOT EXISTS ${process.env.DB_NAME}`,
     `USE ${process.env.DB_NAME};`, //well
 
