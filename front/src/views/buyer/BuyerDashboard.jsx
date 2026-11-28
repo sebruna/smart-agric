@@ -99,7 +99,7 @@ const BuyerDashboard = () => {
 
                             <div className="h-48 bg-gray-100 relative">
                                 <img
-                                    src={`http://localhost:4000/uploads/${crop.image_url}`}
+                                    src={`https://smart-agrics.onrender.com/${crop.image_url}`}
                                     alt={crop.crop_name}
                                     className="w-full h-full object-cover"
                                 />
