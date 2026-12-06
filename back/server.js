@@ -38,7 +38,6 @@ app.use('/api/admin', logRouter);
 app.use('/api/public', publicRouter);
 app.use('/api/farmer', farmerProfileRouter);
 app.use('/api/admin-panel', settingsRouter);
-app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
 // Base sanity check probe route
 app.get('/', (req, res) => {
