@@ -8,10 +8,8 @@ import analysticsRouter from './routes/analysticsRoute.js';
 import orderRouter from './routes/orderRoute.js';
 import logRouter from './routes/logRoute.js';
 import publicRouter from './routes/publicRoute.js';
-import path from 'path';
 import farmerProfileRouter from './routes/farmerProfileRoute.js';
 import settingsRouter from './routes/settingsRoute.js';
-import fs from 'fs'
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,11 +17,6 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(express.json()); // Essential payload parsing filtering block
 app.use(cors());
-
-const uploadDir = path.join(__dirname, 'uploads');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
 
 // Serve static directory for viewing uploaded images
 app.use('/uploads', express.static('uploads'));
