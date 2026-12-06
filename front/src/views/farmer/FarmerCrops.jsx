@@ -161,8 +161,8 @@ const FarmerCrops = () => {
                         <div>
                             <div className="h-44 bg-gray-100 relative">
                                 <img
-                                    src={`https://smart-agrics.onrender.com/${crop.image_url}`}
-                                    alt={crop.crop_type + ' - ' + crop.image_url}
+                                    src={`https://smart-agrics.onrender.com/uploads/${crop.image_url}`}
+                                    alt={crop.crop_type}
                                     className="w-full h-full object-cover"
                                     onError={(e) => {
                                     e.target.onerror = null;
