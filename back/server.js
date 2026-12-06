@@ -8,8 +8,10 @@ import analysticsRouter from './routes/analysticsRoute.js';
 import orderRouter from './routes/orderRoute.js';
 import logRouter from './routes/logRoute.js';
 import publicRouter from './routes/publicRoute.js';
+import path from 'path';
 import farmerProfileRouter from './routes/farmerProfileRoute.js';
 import settingsRouter from './routes/settingsRoute.js';
+import fs from 'fs'
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -31,6 +33,7 @@ app.use('/api/admin', logRouter);
 app.use('/api/public', publicRouter);
 app.use('/api/farmer', farmerProfileRouter);
 app.use('/api/admin-panel', settingsRouter);
+app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
 // Base sanity check probe route
 app.get('/', (req, res) => {
