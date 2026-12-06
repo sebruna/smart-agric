@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const url = 'https://smart-agrics.onrender.com/api' || 'http://localhost:4000/api'
+const url = 'https://smart-agrics.onrender.com' || 'http://localhost:4000/api'
 //create a configured axios instance
 const api = axios.create({
     baseURL: url, 

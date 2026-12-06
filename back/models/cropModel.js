@@ -59,7 +59,7 @@ class Crop {
              FROM crops
              JOIN fields ON crops.field_id = fields.id
              WHERE crops.status IN ('growing', 'harvested')
-             ORDER BY crops.planted_at DESC
+             ORDER BY crops.created_at DESC
              LIMIT 6` // Cap it at 6 items for a clean landing preview grid
         );
         return rows;

@@ -24,5 +24,7 @@ export const getLandingMetricsAndTeasers = async (req, res) => {
             message: 'Error assembling public payload catalog index.',
             error: error.message
         });
+        console.log(error.message);
+        
     }
 };
