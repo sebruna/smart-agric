@@ -7,10 +7,7 @@ class Crop {
             INSERT INTO crops (field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status, image_url)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         `;
-        const [result] = await db.execute(sql,
-            [
-                field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status, image_url
-        ]);
+        const [result] = await db.query(sql, [field_id, crop_type, description, quantity_available, unit, estimated_price_per_unit, status, image_url]);
         return result.insertId;
     }
 
@@ -39,7 +36,7 @@ class Crop {
 
     // Add this inside your Crop class in models/cropModel.js
     static async findMarketplaceCrops() {
-        const [rows] = await db.execute(
+        const [rows] = await db.query(
             `SELECT crops.id, crops.crop_type, crops.status, crops.created_at, crops.image_url,
                     fields.name AS field_name, fields.location, fields.farmer_id AS farmer_id,
                     users.name AS farmer_name
@@ -53,7 +50,7 @@ class Crop {
     }
 
     static async fetchPublicTeaserListings() {
-        const [rows] = await db.execute(
+        const [rows] = await db.query(
             `SELECT crops.id, crops.crop_type, crops.status,
                     fields.location AS broad_region
              FROM crops
