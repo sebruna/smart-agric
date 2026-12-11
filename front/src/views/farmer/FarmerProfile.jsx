@@ -90,7 +90,7 @@ const FarmerProfile = () => {
            
             // Sync up internal view profile structures with backend's returned file pointer URL string
             if (result.profile_pic) {
-                setProfilePicUrl(`https://smart-agrics.onrender.com${data.profile_pic}`);
+                setProfilePicUrl(`https://smart-agrics.onrender.com${result.profile_pic}`);
                 setSelectedFile(null);
                 setPreviewUrl('');
             }
