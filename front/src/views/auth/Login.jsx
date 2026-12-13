@@ -66,7 +66,7 @@ const Login = () => {
                             <input
                                 type="email"
                                 value={email}
-                                placeholder='nakiddesmart@hostel.com'
+                                placeholder='smartyou@farm.com'
                                 onChange={(e)=> setEmail(e.target.value) }
                                 className='w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-black focus:ring-2 focus:ring-black/10 outline-none transtion'
                              />
