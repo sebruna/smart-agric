@@ -63,7 +63,7 @@ const FarmerCrops = () => {
                 estimated_price_per_unit: crop.estimated_price_per_unit,
                 status: crop.status
             });
-            setPreviewUrl(crop.image_url ? `https://smart-agrics.onrender.com/${crop.image_url}` : '');
+            setPreviewUrl(crop.image_url ? `https://smart-agrics.onrender.com/uploads/${crop.image_url}` : '');
         } else {
             setEditingCrop(null);
             setFormData({
