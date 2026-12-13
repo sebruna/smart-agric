@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { Lock, Mail, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import api from '../../api.js';
 
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showpassword, setShowpassword] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -57,28 +59,37 @@ const Login = () => {
                 )}
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700">Email Address</label>
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 sm:text-sm"
-                            placeholder="you@example.com"
-                        />
+                    <div >
+                        <label className='text-sm font-medium'>Email</label>
+                        <div className='relative mt-1.5'>
+                            <Mail className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400'/>
+                            <input
+                                type="email"
+                                value={email}
+                                placeholder='nakiddesmart@hostel.com'
+                                onChange={(e)=> setEmail(e.target.value) }
+                                className='w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-black focus:ring-2 focus:ring-black/10 outline-none transtion'
+                             />
+                        </div>
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700">Password</label>
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 sm:text-sm"
-                            placeholder="••••••••"
-                        />
+                        <label  className='text-sm font-medium'>Password</label>
+                        <div className='relative mt-1.5'>
+                            <Lock className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400'/>
+                            <input
+                                type={showpassword? "text": "password"}
+                                value={password}
+                                placeholder='••••••••'
+                                onChange={(e)=> setPassword(e.target.value)}
+                                className='w-full pl-11 pr-11 py-2.5 rounded-xl border border-gray-200 focus:border-black focus:ring-2 focus:ring-black/10 outline-none transtion'
+                             />
+                             <button 
+                                type='button'
+                                onClick={()=>setShowpassword(!showpassword)}
+                                className='absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 hover:text-black'
+                             >{showpassword?<EyeOff className='w-5 h-5'/>:<Eye className='w-5 h-5'/>}</button>
+                        </div>
                     </div>
 
                     <button
@@ -89,6 +100,7 @@ const Login = () => {
                         {loading ? 'Authenticating...' : 'Sign In'}
                     </button>
                 </form>
+                <p className='text-center text-sm text-gray-500 mt-6'>Forgot Password ? <span className='text-black font-medium cursor-pointer'>Reset</span></p>
             </div>
         </div>
     );
